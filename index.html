@@ -1,11 +1,118 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ignite Co. | Estimate Sales Presentation</title><link rel="stylesheet" href="./styles.css"></head>
-<body><main><header><strong>IGNITE CO.</strong><div class="toolbar"><button id="quickPrice" type="button">View pricing</button><button id="fullScreen" type="button">Full screen</button><button id="reset" type="button">New call</button></div></header>
-<div class="currency-bar"><div><strong>USD + CAD</strong><small>All amounts are linked.</small></div><div><label for="currency">Show first</label><select id="currency" form="inputs"><option>USD</option><option>CAD</option></select></div><div><label for="fx">1 USD = CAD</label><input id="fx" form="inputs" type="number" min=".01" max="10" step=".001" value="1.44"><small>Editable quote rate, not live FX.</small></div></div>
-<nav aria-label="Presentation progress" class="progress-nav"><button type="button" data-step="0" aria-current="step"><span>01</span>Your economics</button><button type="button" data-step="1" aria-current="false"><span>02</span>Potential</button><button type="button" data-step="2" aria-current="false"><span>03</span>Investment</button><button type="button" data-step="3" aria-current="false"><span>04</span>Your return</button></nav>
-<form id="inputs" novalidate>
-<section data-stage="0" aria-labelledby="step0"><div class="eyebrow">01 / Your economics</div><h1 id="step0" tabindex="-1">What is one bathroom remodel worth to you?</h1><p>Let's start with the numbers in your business.</p><div class="split"><div><label for="mode">How do you calculate what you keep?</label><select id="mode"><option value="calculate">Job value minus direct costs</option><option value="direct">Enter contribution directly</option></select><fieldset class="currency-pair"><legend>Average project revenue</legend><div><label for="job">USD</label><input id="job" type="number" min="0" step=".01" placeholder="e.g. 12000"></div><div><label for="jobCad">CAD</label><input id="jobCad" type="number" min="0" step=".01"></div></fieldset><small>Enter this even if you already know your profit per job, so we can show both totals.</small><div id="costWrap"><fieldset class="currency-pair"><legend>Labor, materials and other direct costs</legend><div><label for="cost">USD</label><input id="cost" type="number" min="0" step=".01" placeholder="e.g. 8000"></div><div><label for="costCad">CAD</label><input id="costCad" type="number" min="0" step=".01"></div></fieldset></div><div id="directWrap" hidden><fieldset class="currency-pair"><legend>Contribution per job</legend><div><label for="contribution">USD</label><input id="contribution" type="number" step=".01" placeholder="e.g. 4000"></div><div><label for="contributionCad">CAD</label><input id="contributionCad" type="number" step=".01"></div></fieldset></div><button type="button" id="example" class="subtle">Load illustrative example</button></div><div class="hero-result"><small>What you keep per completed job</small><strong id="jobContribution">Enter your numbers</strong><p>Before overhead and taxes not already included.</p></div></div></section>
-<section data-stage="1" hidden aria-labelledby="step1"><div class="eyebrow">02 / The opportunity</div><h1 id="step1" tabindex="-1">What could ten qualified estimates be worth?</h1><p>How many of ten appointments could you realistically turn into jobs?</p><div class="split"><div><label for="rate">Jobs won out of 10: <output id="rateLabel">3 jobs (30%)</output></label><input id="rate" type="range" min="0" max="10" step="1" value="3" aria-label="Whole jobs won out of ten estimates"><div class="hero-result"><small>Jobs won out of ten</small><strong id="potentialWins">3</strong><div class="opportunity-totals"><div><small>Total project revenue</small><strong id="potentialRevenue"></strong></div><div><small>Project profit after direct costs</small><strong id="potentialContribution"></strong><small>Before Ignite’s fee, overhead and taxes not already included.</small></div></div></div></div><div><h2>Compare job outcomes</h2><div class="tablewrap"><table class="opportunity-table"><thead><tr><th>Jobs won</th><th>Project revenue</th><th>Project profit</th></tr></thead><tbody id="potentialRows"></tbody></table></div></div></div><p class="disclaimer">These are illustrative whole-job scenarios, not promised results.</p></section>
-<section data-stage="2" hidden aria-labelledby="step2"><div class="eyebrow">03 / Your investment</div><h1 id="step2" tabindex="-1">Choose your estimate package.</h1><p>Choose the volume that fits your team and goals.</p><div class="packages" id="packages"><button class="package recommended" type="button" data-package="standard" aria-pressed="true"><small>Standard · Recommended</small><strong>10 booked estimates</strong><b data-total="standard"></b><span data-unit="standard"></span></button><button class="package" type="button" data-package="growth" aria-pressed="false"><small>Growth</small><strong>20 booked estimates</strong><b data-total="growth"></b><span data-unit="growth"></span><small id="savings"></small></button><button class="package" type="button" data-package="custom" aria-pressed="false"><small>Custom</small><strong>Tailored estimate plan</strong><b>Custom pricing</b><span>Volume and service area</span></button></div><div class="quote-grid"><div><label for="count">Estimate quantity</label><input id="count" type="number" min="1" max="10000" step="1" value="10"></div><div><fieldset class="currency-pair"><legend>Package investment</legend><div><label for="price">USD</label><input id="price" type="number" min="0" step=".01" value="2500"></div><div><label for="priceCad">CAD</label><input id="priceCad" type="number" min="0" step=".01"></div></fieldset></div></div><small id="quoteNote">Standard package selected. Quote can be edited if needed.</small></section>
-<section data-stage="3" hidden aria-labelledby="step3"><div class="eyebrow">04 / Your return</div><h1 id="step3" tabindex="-1">How many jobs make it worth it?</h1><p id="selectionSummary"></p><div id="winsWrap" hidden><label for="packageWins">Jobs won from this package: <output id="packageWinsLabel"></output></label><input id="packageWins" type="range" min="0" max="10" step="1" value="3"><small>Initial scenario uses your earlier close rate, rounded to the nearest whole job. Adjust it here to compare outcomes.</small></div><p id="message" role="status"></p><div id="ready" hidden><div class="split"><div class="hero-result"><small>Jobs needed to recover the investment</small><strong id="breakEven"></strong><p id="breakRate"></p></div><div class="hero-result"><small>Potential net contribution at your selected job count</small><strong id="expectedNet"></strong><p id="roi"></p></div></div><div class="metrics"><div><small>Package investment</small><strong id="investment"></strong></div><div><small>Cost per estimate</small><strong id="unit"></strong></div><div><small>Contribution per job</small><strong id="kept"></strong></div><div><small>Illustrative jobs won</small><strong id="expectedWins"></strong></div><div id="grossBlock"><small>Potential job revenue</small><strong id="grossRevenue"></strong></div><div id="costBlock"><small>Potential direct job costs</small><strong id="directCosts"></strong></div></div><h2>What if you close...</h2><div class="tablewrap"><table><thead><tr><th>Jobs won</th><th>Close rate</th><th>Net after package</th></tr></thead><tbody id="scenarios"></tbody></table></div></div><p class="disclaimer">Illustrative scenarios only. Estimates do not guarantee jobs. Net contribution excludes overhead, taxes and costs not entered.</p><button type="button" id="compare" class="subtle">Compare another package</button></section>
-</form><footer class="navigation"><button type="button" id="back">Back</button><span id="stepLabel" aria-live="polite">Step 1 of 4</span><button type="button" id="next" class="primary">Next</button></footer></main><script type="module" src="./app.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ignite Co. | Estimate Sales Presentation</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff343b" d="M23 0C26 13 3 14 6 29Q-3 15 23 0M29 7C31 20 10 24 16 38C-5 26 24 16 29 7M35 15C42 28 31 38 21 39C17 28 32 24 35 15"/></svg>Ignite Co.</div>
+  <div class="exchange">
+    <div class="switch" aria-label="Primary currency" role="group"><button data-unit="USD">USD</button><button data-unit="CAD">CAD</button></div>
+    <label title="Manually set exchange rate"><span>Manual rate</span> 1 USD = <input id="fx" form="inputs" type="number" min=".01" max="10" step=".001" value="1.44" aria-label="Manual CAD rate per USD"> CAD <i data-icon="edit"></i></label>
+  </div>
+  <div class="tools">
+    <button id="quickPrice"><i data-icon="tag"></i>View pricing</button>
+    <button id="reset"><i data-icon="reset"></i>New call</button>
+    <button id="fullScreen" aria-label="Full screen" title="Full screen"><i data-icon="expand"></i></button>
+  </div>
+</header>
+<main>
+  <nav aria-label="Presentation progress">
+    <button data-step="0"><span>1</span>Economics</button><hr>
+    <button data-step="1"><span>2</span>Opportunity</button><hr>
+    <button data-step="2"><span>3</span>Investment</button><hr>
+    <button data-step="3"><span>4</span>Return</button>
+  </nav>
+  <form id="inputs" novalidate autocomplete="off">
+    <section data-stage="0" aria-labelledby="step0" class="split">
+      <div>
+        <h1 id="step0" tabindex="-1">Your economics</h1>
+        <p>What do you keep from one bathroom remodel?</p>
+        <div class="switch mode">
+          <button type="button" data-mode="calculate"><i data-icon="calc"></i>Calculate profit</button>
+          <button type="button" data-mode="direct"><i data-icon="edit"></i>Enter profit directly</button>
+        </div>
+        <fieldset data-pair="job"><legend>Average project revenue</legend></fieldset>
+        <fieldset data-pair="cost" id="costWrap"><legend>Direct costs <small>Labor, materials &amp; other expenses</small></legend></fieldset>
+        <fieldset data-pair="contribution" id="directWrap" hidden><legend>Profit per job <small>After direct costs</small></legend></fieldset>
+        <button type="button" id="example"><i data-icon="spark"></i>Load example</button>
+      </div>
+      <div class="hero">
+        <div class="caption"><i data-icon="trend"></i>Profit per job</div>
+        <div id="jobContribution" class="amount"></div>
+        <div id="margin"></div>
+        <small>Before overhead and taxes</small>
+      </div>
+    </section>
+    <section data-stage="1" hidden aria-labelledby="step1">
+      <h1 id="step1" tabindex="-1">The opportunity</h1>
+      <p>How many of 10 qualified estimates could you close?</p>
+      <div class="split">
+        <div>
+          <div class="slider"><label for="rate"><output id="rateLabel"></output></label>
+            <input id="rate" type="range" min="0" max="10" step="1" value="3" aria-label="Jobs won out of 10">
+            <div id="ticks"></div>
+          </div>
+          <div id="potentialRows" class="rows"></div>
+        </div>
+        <div class="hero dual">
+          <div>Project revenue</div><div id="potentialRevenue" class="amount"></div>
+          <div>Profit after direct costs</div><div id="potentialContribution" class="amount"></div>
+        </div>
+      </div>
+    </section>
+    <section data-stage="2" hidden aria-labelledby="step2">
+      <h1 id="step2" tabindex="-1">The investment</h1>
+      <p>Every package includes advertising, homeowner qualification, follow-up and appointment booking.</p>
+      <div class="packages">
+        <button type="button" data-package="standard">Standard <em>Recommended</em><span>10 qualified estimates</span></button>
+        <button type="button" data-package="growth">Growth<span>20 qualified estimates</span></button>
+        <button type="button" data-package="custom">Custom<span>Flexible quantity</span></button>
+      </div>
+      <div class="quote">
+        <label>Estimates<input id="count" type="number" min="1" max="10000" step="1" value="10"></label>
+        <fieldset data-pair="price"><legend>Package investment</legend></fieldset>
+        <div><i data-icon="check"></i>No monthly retainer<br><i data-icon="check"></i>No separate ad budget</div>
+      </div>
+    </section>
+    <section data-stage="3" hidden aria-labelledby="step3">
+      <h1 id="step3" tabindex="-1">Your return</h1>
+      <p id="selectionSummary"></p>
+      <p id="message" role="status"></p>
+      <div id="ready" class="split" hidden>
+        <div>
+          <div class="slider">
+            <label for="packageWins"><output id="packageWinsLabel"></output></label>
+            <input id="packageWins" type="range" min="0" max="10" step="1" value="3" aria-label="Jobs won from package">
+          </div>
+          <dl>
+            <dt>Project revenue</dt><dd id="grossRevenue"></dd>
+            <dt>Direct costs</dt><dd id="directCosts"></dd>
+            <dt>Project profit</dt><dd id="profit"></dd>
+            <dt>Investment</dt><dd id="investment"></dd>
+          </dl>
+          <div id="scenarios" class="rows"></div>
+        </div>
+        <div class="hero result">
+          <div>Break-even</div><div id="breakEven"></div>
+          <div id="netLabel">What you keep after Ignite’s fee</div><div id="expectedNet" class="amount"></div>
+          <div id="roi"></div>
+        </div>
+      </div>
+    </section>
+  </form>
+  <footer>
+    <button id="back"><i data-icon="left"></i>Back</button>
+    <small><i data-icon="info"></i>Illustrative only. Results vary. Figures exclude overhead and taxes.</small>
+    <button id="next"><span></span><i data-icon="right"></i></button>
+  </footer>
+</main>
+<dialog><h2>Start a new call?</h2><p>This clears your numbers and restores the original pricing and exchange rate.</p>
+  <button id="cancel">Cancel</button><button id="clear">Start new call</button>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>
