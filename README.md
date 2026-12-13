@@ -17,3 +17,6 @@ Inputs estimates (positive integer), price, contribution per job (signed, direct
 
 ## Handoff to Astra
 Redesign frontend for premium black/red Ignite branding, fast live sales calls, full-screen screen-share, responsive desktop and mobile. Preserve calculation module and existing test contract. Improve visual hierarchy and scenario chart with signed values and explicit currency labels. Maintain keyboard access, blank inputs, example/reset, custom counts, zero/negative/impossible cases. No external paid APIs or dependencies. Keep production untouched until explicitly approved. Test after changes and deploy preview first.
+
+## V2 package presentation
+Original main pricing: 10 estimates $2,500 USD; 20 estimates $4,500 USD; custom. Proposed first-order trial: 5 for $1,500 USD. Package cards populate the calculator; overrides remain supported. CAD card quotes are based on a manually editable illustrative rate, not a live FX feed. Changing currency clears job amounts and custom price to prevent accidental relabeling. No new checkout links or offer changes to production. Run node --test calculator.test.mjs package.test.mjs. Astra should preserve package configuration, currency safeguards and pricing-to-ROI interaction.
