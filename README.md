@@ -29,3 +29,6 @@ Four stages: economics, opportunity, investment, return. No process slide or sta
 
 ## V5 opportunity totals
 Opportunity stage displays total project revenue and project profit after direct costs, before Ignite's fee and overhead/taxes not already included. Both update from whole-job slider and appear in comparison table. Project revenue input remains available in direct contribution mode; if missing, revenue is explicitly unavailable rather than inferred from contribution. Final return displays project revenue whenever known. Added ten opportunity total tests.
+
+## V6 linked USD/CAD
+All money displays include USD and CAD. All four monetary inputs have editable currency pairs; USD is canonical for calculations and amounts round to cents. CAD edits convert to USD; USD edits convert to CAD. Selected standard/growth price edits update the card. Global display preference changes order only. FX defaults to 1.44, a manual illustrative quote rate. New call restores defaults. No production changes. Run node --test currency.test.mjs alongside existing tests.

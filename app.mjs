@@ -1,16 +1,23 @@
 import {calculate} from './calculator.mjs';
-import {packages,quote} from './packages.mjs';
+import {packages} from './packages.mjs';
+import {convert} from './currency.mjs';
 import {getContribution,moveStage,wholeJobs,opportunityTotals} from './presentation.mjs';
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 const text=(id,value)=>{$(id).textContent=value};
-const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:val('currency'),currencyDisplay:'code',maximumFractionDigits:2}).format(v);
+const format=(v,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:2}).format(v);
+const money=v=>{const usd=format(v,'USD'),cad=convert(v,'USD','CAD',val('fx')),other=cad===null?'CAD: enter rate':format(cad,'CAD');return val('currency')==='CAD'?other+'\n'+usd:usd+'\n'+other};
+const pairIds=['job','cost','contribution','price'];
+const prices=Object.fromEntries(packages.map(p=>[p.id,p.usd]));
+const owners={job:'USD',cost:'USD',contribution:'USD',price:'USD'};
+function sync(id,from='USD'){const source=from==='CAD'?id+'Cad':id,target=from==='CAD'?id:id+'Cad';const result=convert(val(source),from,from==='CAD'?'USD':'CAD',val('fx'));$(target).value=result===null?'':String(result)}
+function syncAll(){for(const id of pairIds)sync(id,id==='price'?'USD':owners[id])}
 const num=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
 const pct=v=>num(v)+'%';
-let stage=0,selected='standard',lastCurrency=val('currency'),packageWinsOverride=null;
+let stage=0,selected='standard',packageWinsOverride=null;
 const contribution=()=>getContribution(val('mode'),val('contribution'),val('job'),val('cost'));
 function showStage(next,focus=true){stage=next;document.querySelectorAll('[data-stage]').forEach(e=>e.hidden=Number(e.dataset.stage)!==stage);document.querySelectorAll('[data-step]').forEach(e=>e.setAttribute('aria-current',Number(e.dataset.step)===stage?'step':'false'));text('stepLabel','Step '+(stage+1)+' of 4');$('back').disabled=stage===0;$('next').hidden=stage===3;text('next',stage===2?'See your return':'Next');render();if(focus){$('step'+stage).focus({preventScroll:true});window.scrollTo({top:0,behavior:'auto'})}}
-function packagePrice(){const p=packages.find(p=>p.id===selected);if(p){$('count').value=p.count;$('price').value=quote(p.usd,val('currency'),val('fx'))??''}}
-function selectPackage(id){selected=id;packageWinsOverride=null;if(id==='custom'){$('count').value='';$('price').value=''}else packagePrice();render()}
+function packagePrice(){const p=packages.find(p=>p.id===selected);if(p){$('count').value=p.count;$('price').value=prices[p.id]??'';owners.price='USD';sync('price')}}
+function selectPackage(id){selected=id;packageWinsOverride=null;if(id==='custom'){$('count').value='';$('price').value='';$('priceCad').value=''}else packagePrice();render()}
 function render(){
  const c=contribution(),direct=val('mode')==='direct',wins10=Number(val('rate')),currency=val('currency');
  $('costWrap').hidden=direct;$('directWrap').hidden=!direct;
@@ -19,9 +26,8 @@ function render(){
  const potential=$('potentialRows');potential.replaceChildren();
  for(const wins of [...new Set([1,2,3,4,wins10])].sort((x,y)=>x-y)){const row=document.createElement('tr');if(wins===wins10)row.className='selected-scenario';const totals=opportunityTotals(wins,val('job'),c);[wins,totals.revenue===null?'Not entered':money(totals.revenue),totals.profit===null?'Not entered':money(totals.profit)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2&&totals.profit!==null)td.className=totals.profit<0?'negative':'positive';row.append(td)});potential.append(row)}
 
- $('fxWrap').hidden=currency!=='CAD';
- for(const p of packages){const total=quote(p.usd,currency,val('fx'));document.querySelector('[data-total="'+p.id+'"]').textContent=total===null?'Enter rate':money(total);document.querySelector('[data-unit="'+p.id+'"]').textContent=total===null?'':money(total/p.count)+' per estimate'}
- const savings=quote(500,currency,val('fx'));text('savings',savings===null?'10% volume savings':'Save '+money(savings)+' vs. standard rate');
+ for(const p of packages){const total=prices[p.id];document.querySelector('[data-total="'+p.id+'"]').textContent=total===null?'Enter price':money(total);document.querySelector('[data-unit="'+p.id+'"]').textContent=total===null?'':money(total/p.count)+' per estimate'}
+ const savings=prices.standard===null||prices.growth===null?null:2*prices.standard-prices.growth;text('savings',savings===null||savings<=0?'20-estimate package':'Save '+money(savings)+' vs. standard rate');
  document.querySelectorAll('[data-package]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.package===selected)));
  text('quoteNote',selected==='override'?'Manual quote. Select a package to restore its price.':selected==='custom'?'Custom quote. Enter quantity and investment.':selected[0].toUpperCase()+selected.slice(1)+' package selected. Quote may be edited.');
  const n=Number(val('count')),validCount=Number.isInteger(n)&&n>=1&&n<=10000;
@@ -36,14 +42,20 @@ function render(){
  $('scenarios').replaceChildren(...r.scenarios.map(s=>{const tr=document.createElement('tr');[s.wins,pct(s.closeRate),money(s.net)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=s.net>=0?'positive':'negative';tr.append(td)});return tr}));
 }
 $('inputs').addEventListener('submit',e=>e.preventDefault());
-$('inputs').addEventListener('input',e=>{const id=e.target.id;if(id==='count'||id==='price')selected='override';if(id==='count'||id==='rate')packageWinsOverride=null;if(id==='packageWins')packageWinsOverride=Number(val('packageWins'));if(id==='fx')packagePrice();if(id==='currency'&&val('currency')!==lastCurrency){lastCurrency=val('currency');['job','cost','contribution'].forEach(k=>$(k).value='');if(packages.some(p=>p.id===selected))packagePrice();else $('price').value=''}render()});
+function handleInput(e){const id=e.target.id,base=id.endsWith('Cad')?id.slice(0,-3):id;
+ if(pairIds.includes(base)){const from=id.endsWith('Cad')?'CAD':'USD';owners[base]=from;sync(base,from);if(base==='price'&&packages.some(p=>p.id===selected))prices[selected]=val('price')===''?null:Number(val('price'))}
+ if(id==='count'){selected='override';packageWinsOverride=null}if(id==='rate')packageWinsOverride=null;if(id==='packageWins')packageWinsOverride=Number(val('packageWins'));if(id==='fx')syncAll();render();
+}
+$('inputs').addEventListener('input',handleInput);
+$('fx').addEventListener('input',handleInput);
+$('currency').addEventListener('change',render);
 $('inputs').addEventListener('change',render);
 document.querySelectorAll('[data-step]').forEach(e=>e.addEventListener('click',()=>showStage(Number(e.dataset.step))));
 document.querySelectorAll('[data-package]').forEach(e=>e.addEventListener('click',()=>selectPackage(e.dataset.package)));
 $('back').addEventListener('click',()=>showStage(moveStage(stage,-1)));$('next').addEventListener('click',()=>showStage(moveStage(stage,1)));
 $('quickPrice').addEventListener('click',()=>showStage(2));$('compare').addEventListener('click',()=>showStage(2));
-$('example').addEventListener('click',()=>{$('mode').value='calculate';$('job').value=val('currency')==='CAD'?'17000':'12000';$('cost').value=val('currency')==='CAD'?'11200':'8000';render()});
-$('reset').addEventListener('click',()=>{if(!confirm('Start a new call and clear the current numbers?'))return;$('inputs').reset();selected='standard';packageWinsOverride=null;lastCurrency=val('currency');packagePrice();showStage(0)});
+$('example').addEventListener('click',()=>{$('mode').value='calculate';$('job').value='12000';$('cost').value='8000';owners.job='USD';owners.cost='USD';sync('job');sync('cost');render()});
+$('reset').addEventListener('click',()=>{if(!confirm('Start a new call and clear the current numbers?'))return;$('inputs').reset();selected='standard';packageWinsOverride=null;for(const p of packages)prices[p.id]=p.usd;for(const id of pairIds)owners[id]='USD';packagePrice();syncAll();showStage(0)});
 $('fullScreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Full screen is unavailable in this browser.')}});if(!document.documentElement.requestFullscreen)$('fullScreen').hidden=true;
 document.addEventListener('fullscreenchange',()=>text('fullScreen',document.fullscreenElement?'Exit full screen':'Full screen'));
-showStage(0,false);
+syncAll();showStage(0,false);

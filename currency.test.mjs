@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {convert} from './currency.mjs';
+test('conversion 1',()=>assert.equal(convert(2500,'USD','CAD',1.44),3600));
+test('conversion 2',()=>assert.equal(convert(3000,'USD','CAD',1.44),4320));
+test('conversion 3',()=>assert.equal(convert(4500,'USD','CAD',1.44),6480));
+test('conversion 4',()=>assert.equal(convert(3600,'CAD','USD',1.44),2500));
+test('conversion 5',()=>assert.equal(convert(4320,'CAD','USD',1.44),3000));
+test('conversion 6',()=>assert.equal(convert(0,'USD','CAD',1.44),0));
+test('conversion 7',()=>assert.equal(convert(-200,'USD','CAD',1.44),-288));
+test('conversion 8',()=>assert.equal(convert("",'USD','CAD',1.44),null));
+test('conversion 9',()=>assert.equal(convert(2500,'USD','CAD',1.4),3500));
+test('conversion 10',()=>assert.equal(convert(2500,'USD','CAD',0),null));
+test('conversion 11',()=>assert.equal(convert(3600,'CAD','USD',0),null));
+test('conversion 12',()=>assert.equal(convert(100,'CAD','USD',1.25),80));
