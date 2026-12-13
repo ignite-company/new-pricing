@@ -225,14 +225,28 @@ const dialog=document.querySelector('dialog');
 $('reset').onclick=()=>dialog.showModal();
 $('cancel').onclick=()=>dialog.close();
 $('clear').onclick=()=>{dialog.close();reset(true)};
+// Some embedded browsers deny native fullscreen. Offer a reversible
+// in-tab presentation view without losing the current quote.
+function updateScreenControl(){
+  const presenting=document.fullscreenElement||document.body.classList.contains('presenting');
+  $('fullScreen').ariaLabel=$('fullScreen').title=presenting?'Exit full screen':'Full screen';
+  $('fullScreen').innerHTML=icon(presenting?'collapse':'expand');
+}
+function presentationView(enabled){
+  document.body.classList.toggle('presenting',enabled);
+  updateScreenControl();
+}
 $('fullScreen').onclick=async()=>{
+  if(document.body.classList.contains('presenting'))return presentationView(false);
+  if(document.fullscreenElement)return document.exitFullscreen();
   try{
-    if(document.fullscreenElement)await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  }catch{alert('Full screen is unavailable in this browser.')}
+    await document.documentElement.requestFullscreen();
+  }catch{
+    presentationView(true);
+  }
 };
-if(!document.documentElement.requestFullscreen)$('fullScreen').hidden=true;
-document.onfullscreenchange=()=>{
-  $('fullScreen').ariaLabel=$('fullScreen').title=document.fullscreenElement?'Exit full screen':'Full screen';
-};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!dialog.open&&document.body.classList.contains('presenting'))presentationView(false);
+});
+document.onfullscreenchange=updateScreenControl;
 reset(false);

@@ -251,3 +251,12 @@ dialog button{display:inline-flex;margin-right:8px}
   #potentialRows>div>span{overflow-wrap:anywhere}
   .slider output{flex-wrap:wrap}
 }
+
+.presenting #quickPrice,.presenting #reset{display:none}
+.presenting .tools{border:none;padding:0}
+.presenting #fullScreen:before{content:"Exit presentation";font-size:13px}
+@media(min-width:851px){
+  .presenting{--head:56px}
+  .presenting main{width:min(1200px,92%)}
+  .presenting nav{margin-block:22px}
+}

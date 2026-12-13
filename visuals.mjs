@@ -1,6 +1,7 @@
 const paths = {
   tag:'M3 3h9l10 10-9 9L3 12Z M8 8h.1',
   reset:'M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6',
+  collapse:'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4',
   expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   edit:'M4 20l1-5L17 3l4 4L9 19Z M14 6l4 4',
   calc:'M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M8 7h8M8 12h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1',
