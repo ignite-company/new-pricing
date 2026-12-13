@@ -29,11 +29,14 @@
         <h1 id="step0" tabindex="-1">Your economics</h1>
         <p>What do you keep from one bathroom remodel?</p>
         <div class="switch mode">
-          <button type="button" data-mode="calculate"><i data-icon="calc"></i>Calculate profit</button>
+          <button type="button" data-mode="margin"><i data-icon="calc"></i>Use profit margin</button>
           <button type="button" data-mode="direct"><i data-icon="edit"></i>Enter profit directly</button>
         </div>
         <fieldset data-money="job"><legend>Average project revenue</legend></fieldset>
-        <fieldset data-money="cost" id="costWrap"><legend>Direct costs <small>Labor, materials &amp; other expenses</small></legend></fieldset>
+        <fieldset id="marginWrap">
+          <legend>Profit margin <small>After labor, materials and other direct costs</small></legend>
+          <label><input id="profitMargin" aria-label="Profit margin percentage" type="number" inputmode="decimal" max="100" step=".01" placeholder="e.g. 30">%</label>
+        </fieldset>
         <fieldset data-money="contribution" id="directWrap" hidden><legend>Profit per job <small>After direct costs</small></legend></fieldset>
         <button type="button" id="example"><i data-icon="spark"></i>Load example</button>
       </div>
@@ -87,7 +90,7 @@
           </div>
           <dl>
             <dt>Project revenue</dt><dd id="grossRevenue"></dd>
-            <dt>Direct costs</dt><dd id="directCosts"></dd>
+            <dt>Estimated direct costs</dt><dd id="directCosts"></dd>
             <dt>Project profit</dt><dd id="profit"></dd>
             <dt>Investment</dt><dd id="investment"></dd>
           </dl>

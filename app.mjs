@@ -114,14 +114,17 @@ function renderPackages(valid){
 
 function render(){
   all('[data-mode]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.mode===mode));
-  const c=getContribution(mode,val('contribution'),val('job'),val('cost'));
+  const c=getContribution(mode,val('contribution'),val('job'),val('profitMargin'));
   const wins10=Number(val('rate'));
   const n=Number(val('count')),valid=Number.isInteger(n)&&n>=1&&n<=10000;
   if(stage===0){
-    $('costWrap').hidden=mode==='direct';
+    $('marginWrap').hidden=mode==='direct';
     $('directWrap').hidden=mode!=='direct';
     amount('jobContribution',c);
-    text('margin',c===null?'Enter your numbers to see profit':val('job')>0?pct(c/val('job')*100)+' profit margin':'After direct costs');
+    const invalid=mode==='margin'&&!$('profitMargin').validity.valid;
+    const hint=invalid?'Use a margin up to 100% with at most two decimal places.':'Enter your numbers to see profit';
+    const margin=mode==='margin'?val('profitMargin'):c/val('job')*100;
+    text('margin',c===null?hint:val('job')>0?pct(margin)+' profit margin':'After direct costs');
     return;
   }
   if(stage===1){
@@ -139,7 +142,7 @@ function render(){
   $('message').hidden=r.status==='ready';
   text('selectionSummary',valid?selected[0].toUpperCase()+selected.slice(1)+' · '+num(n)+' qualified estimates':'Custom quote');
   if(r.status!=='ready'){
-    text('message',c===null?'Enter your profit per job in Economics to see your return.':'Enter a valid quantity and price in Investment.');
+    text('message',c===null?'Enter revenue and margin or profit per job in Economics to see your return.':'Enter a valid quantity and price in Investment.');
     return;
   }
   slider('packageWins',wins,n);
@@ -158,7 +161,7 @@ function render(){
 
 function reset(focus){
   $('inputs').reset();
-  mode='calculate';
+  mode='margin';
   custom={count:'',value:''};
   for(const p of packages)prices[p.id]=p.usd;
   stage=0;
@@ -186,9 +189,9 @@ $('back').onclick=()=>showStage(moveStage(stage,-1));
 $('next').onclick=()=>showStage(stage===3?2:moveStage(stage,1));
 $('quickPrice').onclick=()=>showStage(2);
 $('example').onclick=()=>{
-  mode='calculate';
+  mode='margin';
   $('job').value=12000;
-  $('cost').value=8000;
+  $('profitMargin').value=30;
   render();
 };
 const dialog=document.querySelector('dialog');

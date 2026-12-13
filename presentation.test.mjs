@@ -13,3 +13,20 @@ test('opportunity revenue and profit 7',()=>assert.deepEqual(opportunityTotals(3
 test('opportunity revenue and profit 8',()=>assert.deepEqual(opportunityTotals(1.2,12000,4000),{"revenue":null,"profit":null}));
 test('opportunity revenue and profit 9',()=>assert.deepEqual(opportunityTotals(10,17000,5800),{"revenue":170000,"profit":58000}));
 test('opportunity revenue and profit 10',()=>assert.deepEqual(opportunityTotals(3,0.1,0.05),{"revenue":0.3,"profit":0.15}));
+
+test('margin uses percentage points and rounds profit per job to cents',()=>{
+  const profit=getContribution('margin','',12000,30);
+  assert.equal(profit,3600);
+  assert.equal(getContribution('margin','',12500.50,27.5),3437.64);
+  assert.equal(getContribution('margin','',100,0),0);
+  assert.equal(getContribution('margin','',100,100),100);
+  assert.equal(getContribution('margin','',100,-5),-5);
+  assert.deepEqual(opportunityTotals(3,12000,profit),{revenue:36000,profit:10800});
+  const result=calculate({estimates:10,price:2500,contribution:profit,closeRate:30});
+  assert.equal(result.breakEvenJobs,1);
+  assert.equal(result.expectedNet,8300);
+});
+test('blank or invalid margin assumptions do not produce projections',()=>{
+  for(const [job,margin] of [['',30],[12000,''],[100,101],[100,2.555],[-1,50]])
+    assert.equal(getContribution('margin','',job,margin),null);
+});
