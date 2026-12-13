@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculate} from './calculator.mjs';
+test("one job pays for package",()=>assert.ok((r=>r.breakEvenJobs===1&&r.scenarios.find(s=>s.wins===1).net===1000)(calculate({"estimates":10,"price":2500,"contribution":3500}))));
+test("multiple jobs",()=>assert.ok((r=>r.breakEvenJobs===3&&r.breakEvenRate===30)(calculate({"estimates":10,"price":2500,"contribution":1000}))));
+test("impossible",()=>assert.ok((r=>r.achievable===false&&r.breakEvenJobs===8)(calculate({"estimates":5,"price":3600,"contribution":500}))));
+test("zero contribution",()=>assert.ok((r=>r.breakEvenJobs===null)(calculate({"estimates":10,"price":2500,"contribution":0}))));
+test("negative contribution",()=>assert.ok((r=>r.scenarios.find(s=>s.wins===3).net===-2800)(calculate({"estimates":10,"price":2500,"contribution":-100}))));
+test("free package",()=>assert.ok((r=>r.breakEvenJobs===0&&r.expectedROI===null)(calculate({"estimates":5,"price":0,"contribution":500}))));
+test("blank",()=>assert.ok((r=>r.status==="incomplete")(calculate({"estimates":10,"price":2500,"contribution":""}))));
+test("invalid count",()=>assert.ok((r=>r.status==="invalid")(calculate({"estimates":2.5,"price":2500,"contribution":500}))));
+test("CAD inputs",()=>assert.ok((r=>r.breakEvenJobs===1&&r.scenarios.find(s=>s.wins===1).net===1400)(calculate({"estimates":10,"price":3600,"contribution":5000}))));
+test("fractional cents",()=>assert.ok((r=>r.breakEvenJobs===3)(calculate({"estimates":10,"price":0.3,"contribution":0.1}))));
+test("expected value",()=>assert.ok((r=>r.expectedNet===6250&&r.expectedWins===2.5)(calculate({"estimates":10,"price":2500,"contribution":3500,"closeRate":25}))));
+test("exact break-even",()=>assert.ok((r=>r.expectedNet===0&&r.breakEvenJobs===3)(calculate({"estimates":5,"price":1500,"contribution":500,"closeRate":60}))));
