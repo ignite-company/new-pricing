@@ -3,7 +3,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:#080809;color:#fafafa;font:16px/1.4 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;background:none;border:0;padding:0;color:inherit}
-button,i,.brand,.exchange,.tools,.switch,header,nav,footer,.caption,footer small,.exchange label{display:flex;align-items:center;gap:9px}
+button,i,.brand,.tools,.switch,header,nav,footer,.caption,footer small{display:flex;align-items:center;gap:9px}
 button{cursor:pointer;justify-content:center;font-weight:550;transition:background .2s,color .2s,border-color .2s,transform .2s}
 button:hover{color:white;filter:brightness(1.16)}
 button:active{transform:scale(.98)}
@@ -14,16 +14,12 @@ svg{width:18px;height:18px;flex:none}
 header{height:var(--head);border-bottom:1px solid #202023;padding:0 4vw;gap:2.4vw;font-size:14px}
 .brand{margin-right:auto;font-size:26px;letter-spacing:-1.5px;font-weight:750;gap:6px}
 .brand svg{width:37px;height:39px}
-.exchange,.tools{gap:1.8vw;color:#ccc}
-.exchange label{font-size:13px;gap:5px;color:var(--muted);cursor:text}
-.exchange svg,footer svg{width:15px}
-.tools{border-left:1px solid var(--line);padding-left:2vw}
+.tools{gap:1.8vw;color:#ccc}
+footer svg{width:15px}
 .tools button{min-height:34px}
 .tools svg{color:#bdbdc4}
 input{width:100%;min-width:0;font-weight:550;font-variant-numeric:tabular-nums;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
-#fx{width:4ch;text-align:center;color:white;border-bottom:1px dashed #777;field-sizing:content;min-width:4ch;width:auto;max-width:7ch}
-#fx:focus,#fx:invalid{border-color:var(--red)}
 .switch{background:#121214;padding:4px;gap:2px;border:1px solid #242427;border-radius:11px}
 .switch button{font-size:13px;padding:7px 14px;color:var(--muted);border-radius:7px}
 .switch [aria-pressed=true]{background:#303033;box-shadow:inset 0 1px #ffffff12,0 2px 6px #0004;color:white}
@@ -54,11 +50,7 @@ fieldset label,#count{background:#141416;border:1px solid #303034;border-radius:
 fieldset input,#count{font-size:clamp(18px,1.65vw,24px);color:#fff;letter-spacing:-.03em}
 fieldset input{text-align:right}
 fieldset input::placeholder{color:#73737b}
-fieldset svg{color:#76767e}
 fieldset label:focus-within,#count:focus,fieldset label:has(:invalid),#count:invalid{border-color:#ef4049}
-[data-currency=CAD] fieldset{flex-direction:row-reverse}
-[data-currency=USD] fieldset label:last-child,[data-currency=CAD] fieldset label:first-of-type{background:#0f0f11}
-[data-currency=USD] fieldset label:last-child input,[data-currency=CAD] fieldset label:first-of-type input{color:#babac1}
 #example{font-size:14px;margin-top:22px;color:#c4c4cb}
 #example svg,.quote i{color:var(--red)}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;border:1px solid #ffffff16;padding:clamp(26px,3.2vw,50px);background:radial-gradient(ellipse at 87% 112%,#73111a 0,transparent 54%),linear-gradient(125deg,#1b191b,#101011 65%);font-size:19px;color:#dedde1;letter-spacing:-.02em;container-type:inline-size}
@@ -72,7 +64,6 @@ fieldset label:focus-within,#count:focus,fieldset label:has(:invalid),#count:inv
 .amount span:first-child{font-size:min(88px,calc(125cqw / var(--digits)));color:#fff;font-weight:600;letter-spacing:-.065em}
 sup{font-size:.65em;vertical-align:baseline;letter-spacing:.02em;font-weight:500;color:var(--muted)}
 .amount span:first-child sup{font-size:.28em}
-.amount span+span,.details b span+span{font-size:clamp(18px,5.6cqw,28px);color:#b5b4bc;margin-top:8px;letter-spacing:-.035em}
 .amount.blank span{color:#85838a}
 #margin,#roi{font-size:16px;color:#eee}
 .hero small{position:absolute;bottom:6%;left:8%;color:#ded4d7;text-shadow:0 1px 4px black}
@@ -96,10 +87,8 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;b
 .rows .active{background:#ff313112;border-color:#802327}
 .active b{color:#ff555b}
 .pair span,dd span{display:inline-block}
-.pair span+span,dd span+span{color:#aaaab2;margin-left:10px;font-size:.9em}
-.dual .amount,.result .amount{margin:6px 0 18px}
+.dual .amount,.result .amount{margin:10px 0 28px}
 .dual .amount span:first-child{font-size:min(60px,calc(112cqw / var(--digits)))}
-.dual .amount span+span,.result .amount span+span{font-size:20px}
 .dual .wave,.result .wave{height:29%;bottom:-6%}
 .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .packages button{display:block;text-align:left;background:linear-gradient(135deg,#19191b,#101012);border:1px solid #323235;border-radius:19px;padding:clamp(17px,2vw,32px);font-size:23px;letter-spacing:-.04em;position:relative;min-width:0}
@@ -109,10 +98,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;b
 em{font:600 12px Arial;color:#ff7377;letter-spacing:0;margin-left:6px}
 .packages button>span{display:block;color:#bbb;font-size:15px;letter-spacing:0;font-weight:400;margin-top:6px}
 .packages .details{font-size:14px;overflow-wrap:anywhere}
-.details b{display:block;font-size:clamp(26px,2.65vw,40px);color:white;letter-spacing:-.05em;margin:var(--space) 0 12px;line-height:1.1;min-height:2em}
-.details b span+span{font-size:18px}
+.details b{display:block;font-size:clamp(26px,2.65vw,40px);color:white;letter-spacing:-.05em;margin:var(--space) 0 12px;line-height:1.1;min-height:1.2em}
 .details small{display:block;margin-top:10px;color:#fafafa}
-.quote{display:grid;grid-template-columns:1fr 4fr 2fr;align-items:end;gap:3vw;margin-top:var(--space)}
+.quote{display:grid;grid-template-columns:1fr 2fr 1.65fr;align-items:end;gap:3vw;margin-top:var(--space)}
 .quote fieldset{margin:0}
 #count{margin-top:10px}
 .quote>div{font-size:14px;line-height:2;color:#ddd}
@@ -151,7 +139,7 @@ dialog button{display:inline-flex;margin-right:8px}
   .mode button,.rows>div{font-size:14px}
   .quote{gap:18px}
   .packages em{display:block;margin:0}
-  .tools,.exchange{gap:13px}
+  .tools{gap:13px}
   header{gap:15px;padding:0 3vw}
   .quote>div{font-size:13px}
   .rows>div{grid-template-columns:1fr 1fr 2.5fr}
@@ -159,7 +147,6 @@ dialog button{display:inline-flex;margin-right:8px}
 @media(max-width:850px){
   :root{--space:20px}
   header{height:auto;flex-wrap:wrap;padding:15px 5%;gap:16px}
-  .exchange{order:3;width:100%;justify-content:space-between}
   .tools{border:none;padding:0}
   main{width:90%;max-width:600px}
   nav{width:100%;justify-content:space-between;margin:24px auto 12px;gap:5px}
@@ -197,9 +184,7 @@ dialog button{display:inline-flex;margin-right:8px}
   .slider strong,dl{font-size:14px}
   .slider output{font-size:14px}
   .hero{font-size:17px}
-  .rows .pair span+span{display:block}
   #breakEven b{font-size:30px}
-  .exchange label{font-size:12px}
 }
 @media(max-width:390px){
   .tools button:not(#fullScreen) i,.mode i{display:none}
@@ -213,10 +198,8 @@ dialog button{display:inline-flex;margin-right:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.exchange label span{font-size:12px;margin-right:5px}
 .packages button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}
 .details b sup{font-size:.48em}
-.details b span+span sup{font-size:.72em}
 .rows sup,dd sup,.details .pair sup{font-size:.77em}
 .rows>div:not(:first-child)>span:last-child{position:relative}
 .rows>div:not(:first-child)>span:last-child:after{content:"";position:absolute;bottom:-5px;right:0;width:var(--bar);height:2px;background:#49494f;transition:width .2s}
@@ -238,14 +221,12 @@ dialog button{display:inline-flex;margin-right:8px}
   form#inputs{padding-block:10px}
 }
 @media(max-width:1100px){
-  .exchange label span{display:none}
   .packages em{display:inline}
   .packages button{font-size:20px;padding:16px}
   .packages button:after{top:12px;right:12px;width:13px;height:13px}
   .packages button>span{font-size:14px}
 }
 @media(max-width:520px){
-  .details b span+span{margin-top:4px}
   .packages button{padding:18px}
   #potentialRows>div{grid-template-columns:1fr 1.6fr 1.6fr}
   #potentialRows>div>span{overflow-wrap:anywhere}

@@ -10,10 +10,6 @@
 <body>
 <header>
   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff343b" d="M23 0C26 13 3 14 6 29Q-3 15 23 0M29 7C31 20 10 24 16 38C-5 26 24 16 29 7M35 15C42 28 31 38 21 39C17 28 32 24 35 15"/></svg>Ignite Co.</div>
-  <div class="exchange">
-    <div class="switch" aria-label="Primary currency" role="group"><button data-unit="USD">USD</button><button data-unit="CAD">CAD</button></div>
-    <label title="Manually set exchange rate"><span>Manual rate</span> 1 USD = <input id="fx" form="inputs" type="number" min=".01" max="10" step=".001" value="1.44" aria-label="Manual CAD rate per USD"> CAD <i data-icon="edit"></i></label>
-  </div>
   <div class="tools">
     <button id="quickPrice"><i data-icon="tag"></i>View pricing</button>
     <button id="reset"><i data-icon="reset"></i>New call</button>
@@ -36,9 +32,9 @@
           <button type="button" data-mode="calculate"><i data-icon="calc"></i>Calculate profit</button>
           <button type="button" data-mode="direct"><i data-icon="edit"></i>Enter profit directly</button>
         </div>
-        <fieldset data-pair="job"><legend>Average project revenue</legend></fieldset>
-        <fieldset data-pair="cost" id="costWrap"><legend>Direct costs <small>Labor, materials &amp; other expenses</small></legend></fieldset>
-        <fieldset data-pair="contribution" id="directWrap" hidden><legend>Profit per job <small>After direct costs</small></legend></fieldset>
+        <fieldset data-money="job"><legend>Average project revenue</legend></fieldset>
+        <fieldset data-money="cost" id="costWrap"><legend>Direct costs <small>Labor, materials &amp; other expenses</small></legend></fieldset>
+        <fieldset data-money="contribution" id="directWrap" hidden><legend>Profit per job <small>After direct costs</small></legend></fieldset>
         <button type="button" id="example"><i data-icon="spark"></i>Load example</button>
       </div>
       <div class="hero">
@@ -75,7 +71,7 @@
       </div>
       <div class="quote">
         <label>Estimates<input id="count" type="number" min="1" max="10000" step="1" value="10"></label>
-        <fieldset data-pair="price"><legend>Package investment</legend></fieldset>
+        <fieldset data-money="price"><legend>Package investment</legend></fieldset>
         <div><i data-icon="check"></i>No monthly retainer<br><i data-icon="check"></i>No separate ad budget</div>
       </div>
     </section>
@@ -111,7 +107,7 @@
     <button id="next"><span></span><i data-icon="right"></i></button>
   </footer>
 </main>
-<dialog><h2>Start a new call?</h2><p>This clears your numbers and restores the original pricing and exchange rate.</p>
+<dialog><h2>Start a new call?</h2><p>This clears your numbers and restores the original pricing.</p>
   <button id="cancel">Cancel</button><button id="clear">Start new call</button>
 </dialog>
 <script type="module" src="./app.mjs"></script>
