@@ -1,6 +1,6 @@
 import {calculate} from './calculator.mjs';
 import {packages,quote} from './packages.mjs';
-import {getContribution,moveStage,wholeJobs} from './presentation.mjs';
+import {getContribution,moveStage,wholeJobs,opportunityTotals} from './presentation.mjs';
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 const text=(id,value)=>{$(id).textContent=value};
 const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:val('currency'),currencyDisplay:'code',maximumFractionDigits:2}).format(v);
@@ -15,9 +15,10 @@ function render(){
  const c=contribution(),direct=val('mode')==='direct',wins10=Number(val('rate')),currency=val('currency');
  $('costWrap').hidden=direct;$('directWrap').hidden=!direct;
  document.querySelectorAll('[data-currency]').forEach(e=>e.textContent=currency);
- text('jobContribution',c===null?'Enter your numbers':money(c));text('rateLabel',wins10+' '+(wins10===1?'job':'jobs')+' ('+pct(wins10*10)+')');text('potentialWins',String(wins10));text('potentialContribution',c===null?'Enter job economics':money(wins10*c));
+ text('jobContribution',c===null?'Enter your numbers':money(c));text('rateLabel',wins10+' '+(wins10===1?'job':'jobs')+' ('+pct(wins10*10)+')');text('potentialWins',String(wins10));const opportunity=opportunityTotals(wins10,val('job'),c);text('potentialRevenue',opportunity.revenue===null?'Enter project revenue':money(opportunity.revenue));text('potentialContribution',opportunity.profit===null?'Enter job economics':money(opportunity.profit));$('potentialContribution').className=opportunity.profit===null?'':opportunity.profit<0?'negative':'positive';
  const potential=$('potentialRows');potential.replaceChildren();
- if(c===null){const p=document.createElement('p');p.textContent='Enter your job economics in step 1 to see potential contribution.';potential.append(p)}else{for(const wins of [1,2,3,4]){const row=document.createElement('div');row.className='scenario';const label=document.createElement('span');label.textContent=wins+' '+(wins===1?'job':'jobs');const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=(c===0?0:wins*25)+'%';if(c<0)fill.className='negative';bar.append(fill);const value=document.createElement('strong');value.textContent=money(wins*c);row.append(label,bar,value);potential.append(row)}}
+ for(const wins of [...new Set([1,2,3,4,wins10])].sort((x,y)=>x-y)){const row=document.createElement('tr');if(wins===wins10)row.className='selected-scenario';const totals=opportunityTotals(wins,val('job'),c);[wins,totals.revenue===null?'Not entered':money(totals.revenue),totals.profit===null?'Not entered':money(totals.profit)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2&&totals.profit!==null)td.className=totals.profit<0?'negative':'positive';row.append(td)});potential.append(row)}
+
  $('fxWrap').hidden=currency!=='CAD';
  for(const p of packages){const total=quote(p.usd,currency,val('fx'));document.querySelector('[data-total="'+p.id+'"]').textContent=total===null?'Enter rate':money(total);document.querySelector('[data-unit="'+p.id+'"]').textContent=total===null?'':money(total/p.count)+' per estimate'}
  const savings=quote(500,currency,val('fx'));text('savings',savings===null?'10% volume savings':'Save '+money(savings)+' vs. standard rate');
@@ -31,7 +32,7 @@ function render(){
  text('selectionSummary',val('count')&&val('price')?val('count')+' estimates · '+money(Number(val('price'))) + ' investment':'Select a package or enter a custom quote.');
  if(r.status!=='ready'){text('message',c===null?'Enter valid job economics in step 1 to calculate the return.':'Enter a valid package quantity and investment in step 3.');return}
  text('breakEven',r.achievable?num(r.breakEvenJobs):'Not achievable');text('breakRate',r.achievable?'Break-even close rate: '+pct(r.breakEvenRate):'Cannot recover the investment within this package.');const net=Math.round(wins*r.contribution*100-r.price*100)/100;text('expectedNet',money(net));text('roi',r.price===0?'ROI not applicable':'Illustrative ROI: '+pct(net/r.price*100));text('investment',money(r.price));text('unit',money(r.pricePerEstimate));text('kept',money(r.contribution));text('expectedWins',String(wins));
- $('grossBlock').hidden=direct;$('costBlock').hidden=direct;if(!direct){text('grossRevenue',money(wins*Number(val('job'))));text('directCosts',money(wins*Number(val('cost'))))}
+ const packageTotals=opportunityTotals(wins,val('job'),c);$('grossBlock').hidden=packageTotals.revenue===null;if(packageTotals.revenue!==null)text('grossRevenue',money(packageTotals.revenue));$('costBlock').hidden=direct;if(!direct)text('directCosts',money(wins*Number(val('cost'))));
  $('scenarios').replaceChildren(...r.scenarios.map(s=>{const tr=document.createElement('tr');[s.wins,pct(s.closeRate),money(s.net)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=s.net>=0?'positive':'negative';tr.append(td)});return tr}));
 }
 $('inputs').addEventListener('submit',e=>e.preventDefault());

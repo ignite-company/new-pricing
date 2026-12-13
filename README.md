@@ -26,3 +26,6 @@ Five stages: contractor economics, potential contribution before fee, Ignite pro
 
 ## V4 (current, supersedes V2/V3 flow)
 Four stages: economics, opportunity, investment, return. No process slide or starter package in UI or package catalog. Custom quote remains editable. Opportunity slider selects 0–10 whole jobs out of 10, displays implied close rate. Final return uses a whole-job scenario scaled to selected package and rounded to nearest integer, with independent whole-job slider to override. No fractional jobs are displayed or used for the final scenario net contribution. Reset clears all inputs and scenario override. No changes to production or checkout links.
+
+## V5 opportunity totals
+Opportunity stage displays total project revenue and project profit after direct costs, before Ignite's fee and overhead/taxes not already included. Both update from whole-job slider and appear in comparison table. Project revenue input remains available in direct contribution mode; if missing, revenue is explicitly unavailable rather than inferred from contribution. Final return displays project revenue whenever known. Added ten opportunity total tests.
