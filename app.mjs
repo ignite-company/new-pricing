@@ -140,7 +140,7 @@ function render(){
   const r=calculate({estimates:val('count'),price:val('price'),contribution:c,closeRate:valid?wins/n*100:0});
   $('ready').hidden=r.status!=='ready';
   $('message').hidden=r.status==='ready';
-  text('selectionSummary',valid?selected[0].toUpperCase()+selected.slice(1)+' · '+num(n)+' qualified estimates':'Custom quote');
+  text('selectionSummary',valid?(selected==='starter'?'Ignite Starter':selected[0].toUpperCase()+selected.slice(1))+' · '+num(n)+' qualified estimates':'Custom quote');
   if(r.status!=='ready'){
     text('message',c===null?'Enter revenue and margin or profit per job in Economics to see your return.':'Enter a valid quantity and price in Investment.');
     return;
